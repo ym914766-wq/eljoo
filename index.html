@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مفاجأة ليكي ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #ffffff;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* شاشة الباسورد */
+    #login-screen {
+      background: #fff0f5;
+      padding: 35px 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(255, 105, 180, 0.25);
+      text-align: center;
+      width: 90%;
+      max-width: 360px;
+      z-index: 10;
+      border: 2px solid #ffb6c1;
+    }
+
+    #login-screen h2 {
+      color: #d63384;
+      margin-bottom: 18px;
+      font-size: 22px;
+    }
+
+    #password-input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #ff85b3;
+      border-radius: 12px;
+      font-size: 18px;
+      text-align: center;
+      outline: none;
+      margin-bottom: 15px;
+      direction: ltr;
+    }
+
+    #password-input:focus {
+      border-color: #d63384;
+    }
+
+    #login-btn {
+      background: #ff4d88;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+    }
+
+    #login-btn:hover {
+      background: #e6005c;
+    }
+
+    #error-msg {
+      color: #e60000;
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: bold;
+      display: none;
+    }
+
+    /* شاشة الرسالة */
+    #message-screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      z-index: 10;
+    }
+
+    .pink-box {
+      background: #ffc0cb;
+      padding: 40px 30px;
+      border-radius: 25px;
+      box-shadow: 0 15px 35px rgba(255, 20, 147, 0.3);
+      text-align: center;
+      border: 3px solid #ff69b4;
+      width: 90%;
+      max-width: 420px;
+      animation: popIn 0.8s ease forwards;
+      z-index: 10;
+    }
+
+    .pink-box h1 {
+      color: #c2185b;
+      font-size: 38px;
+      margin-bottom: 15px;
+      direction: ltr;
+    }
+
+    .pink-box p {
+      color: #880e4f;
+      font-size: 34px;
+      font-weight: bold;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* القلوب الحمراء المتطايرة */
+    .heart-container {
+      position: absolute;
+      bottom: -100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: floatUp linear forwards;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .heart-text {
+      position: absolute;
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: bold;
+      text-align: center;
+      line-height: 1.1;
+      direction: ltr;
+      margin-top: -6px;
+      user-select: none;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh) scale(1.2) rotate(15deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة إدخال الباسورد -->
+  <div id="login-screen">
+    <h2>💖❤️‍🔥💖</h2>
+    <input type="password" id="password-input" placeholder="اكتبي الباسورد هنا...">
+    <button id="login-btn" onclick="checkPassword()">دخول</button>
+    <p id="error-msg">الباسورد غلط، جربي تاني 😉</p>
+  </div>
+
+  <!-- شاشة الرسالة والقلوب -->
+  <div id="message-screen">
+    <div class="pink-box">
+      <h1>I Love you</h1>
+      <p>وحشتيني</p>
+    </div>
+  </div>
+
+  <script>
+    const correctPassword = "2292025";
+    const passwordInput = document.getElementById("password-input");
+
+    // السماح بالضغط على Enter
+    passwordInput.addEventListener("keypress", function(e) {
+      if (e.key === "Enter") {
+        checkPassword();
+      }
+    });
+
+    function checkPassword() {
+      const entered = passwordInput.value.trim();
+      const errorMsg = document.getElementById("error-msg");
+
+      if (entered === correctPassword) {
+        document.getElementById("login-screen").style.display = "none";
+        document.getElementById("message-screen").style.display = "flex";
+        startHearts();
+      } else {
+        errorMsg.style.display = "block";
+        passwordInput.value = "";
+      }
+    }
+
+    function createHeart() {
+      const container = document.createElement("div");
+      container.classList.add("heart-container");
+
+      // حجم ومكان وسرعة عشوائية لكل قلب
+      const size = Math.floor(Math.random() * 40) + 60; // من 60px لـ 100px
+      container.style.left = Math.random() * 92 + "vw";
+      const duration = Math.random() * 3 + 4; // من 4 لـ 7 ثواني
+      container.style.animationDuration = duration + "s";
+
+      // رسم القلب بـ SVG ليكون شكله نظيف وواضح
+      container.innerHTML = `
+        <svg viewBox="0 0 32 29.6" width="${size}" height="${size}" fill="#e60026">
+          <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+          c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+        </svg>
+        <span class="heart-text">I LOVE<br>YOU</span>
+      `;
+
+      document.body.appendChild(container);
+
+      // حذف القلب بعد ما يختفي عشان المتصفح ميتقلش
+      setTimeout(() => {
+        container.remove();
+      }, duration * 1000);
+    }
+
+    function startHearts() {
+      // يطلع قلوب بسرعة في الأول وبعدين بشكل مستمر
+      for (let i = 0; i < 10; i++) {
+        setTimeout(createHeart, i * 200);
+      }
+      setInterval(createHeart, 350);
+    }
+  </script>
+
+</body>
+</html>
